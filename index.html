@@ -1,58 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#635bdb">
-<title>KlasKompas — jouw leermaatje</title>
-<style>
-:root{--ink:#20243a;--muted:#737991;--bg:#f5f6fb;--purple:#635bdb;--line:#e7e8f1;--mint:#dff7ee}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr 260px;max-width:1440px;margin:auto;background:white}
-aside{padding:22px 16px;border-right:1px solid var(--line);background:#fbfbfe}.brand{font-size:21px;font-weight:850;letter-spacing:-.7px;margin:2px 8px 5px}.brand span{color:var(--purple)}.tag{color:var(--muted);font-size:12px;margin:0 8px 25px}
-.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:12px;margin:3px 0;color:#50566d;font-weight:650;cursor:pointer}.nav button.active,.nav button:hover{background:#eeedff;color:var(--purple)}.nav small{display:block;color:#9a9db0;font-size:10px;margin:20px 10px 5px;letter-spacing:1px}
-.teacher{margin:30px 5px 0;padding:13px;border-radius:15px;background:#eef9f4;font-size:12px;color:#436b5b}.teacher b{display:block;margin-bottom:4px}
-main{padding:24px clamp(15px,4vw,48px);min-width:0;display:flex;flex-direction:column;min-height:100vh}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.grade{font-size:12px;color:var(--muted);background:#f2f3f8;padding:8px 12px;border-radius:20px}.welcome h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px;margin:0 0 5px}.welcome p{color:var(--muted);margin:0 0 22px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 12px;font-size:12px;cursor:pointer;color:#50566d}
-.chat{flex:1;min-height:280px;border:1px solid var(--line);border-radius:18px;padding:18px;overflow:auto;background:#fff}.msg{display:flex;gap:10px;margin:12px 0;align-items:flex-start}.avatar{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:#eeedff;color:var(--purple);display:grid;place-items:center;font-weight:800}.bubble{background:#f5f6fb;padding:12px 14px;border-radius:4px 14px 14px 14px;max-width:90%}.msg.me{justify-content:flex-end}.msg.me .bubble{background:#635bdb;color:white;border-radius:14px 4px 14px 14px}.msg.me .avatar{order:2;background:#e8f7f1;color:#328268}
-.composer{margin-top:13px;border:1px solid var(--line);border-radius:16px;padding:10px;background:white}.composer textarea{width:100%;border:0;outline:0;resize:vertical;min-height:48px;font:inherit;padding:5px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:11px;padding:10px 13px;background:#f0f1f7;color:#454b62;font-weight:650;cursor:pointer}.btn.primary{background:var(--purple);color:white;margin-left:auto}.btn:disabled{opacity:.5}.upload{font-size:12px;color:var(--muted);margin-top:8px}.preview{max-width:150px;max-height:110px;border-radius:9px;display:none;margin:8px 0}
-.right{border-left:1px solid var(--line);padding:22px 15px;background:#fcfcff}.right h3{font-size:15px;margin:8px 5px 5px}.right p{font-size:12px;color:var(--muted);margin:0 5px 14px}.resource{display:flex;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;margin:8px 0;align-items:center;font-size:12px}.resource .emoji{font-size:23px}.resource b{display:block;font-size:13px}.resource a{color:var(--purple);text-decoration:none;font-weight:700}
-.panel{display:none}.panel.show{display:block}.drawbox{border:1px solid var(--line);border-radius:16px;padding:12px}.drawbox canvas{width:100%;height:280px;border:1px dashed #c9cbe0;border-radius:12px;touch-action:none;background:white}.drawtools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.feedback{background:#f1f0ff;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
-.mobilebar{display:none}
-@media(max-width:900px){.app{grid-template-columns:205px 1fr}.right{display:none}}
-@media(max-width:620px){.app{display:block}.app>aside{display:none}main{padding:17px 14px 90px;min-height:100vh}.top{margin-bottom:20px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.mobilebar button{border:0;background:white;font-size:10px;color:#666b80;padding:5px}.mobilebar button span{display:block;font-size:19px}.chat{min-height:42vh}.welcome p{font-size:13px}}
-</style></head>
-<body><div class="app">
-<aside><div class="brand">✦ Klas<span>Kompas</span></div><div class="tag">Jouw slimme leermaatje</div>
-<div class="nav" id="nav">
-<button class="active" data-page="chat">💬 &nbsp; Huiswerkcoach</button>
-<button data-page="draw">🎨 &nbsp; Tekenatelier</button>
-<button data-page="translate">🌍 &nbsp; Vertalen</button>
-<button data-page="library">📚 &nbsp; Leerbibliotheek</button>
-<small>VOOR LEERKRACHTEN</small><button data-page="rules">🛡️ &nbsp; Afspraken</button></div>
-<div class="teacher"><b>🌱 Eerst zelf denken!</b>Deze coach geeft stapjes en hints. Jij blijft de baas over je leerwerk.</div></aside>
-<main><div class="top"><div class="brand">✦ Klas<span style="color:#635bdb">Kompas</span></div><div class="grade">🎒 3e – 6e leerjaar</div></div>
-<section id="chat" class="panel show">
-<div class="welcome"><h1>Hallo, slimme leerling! 👋</h1><p>Waar zullen we vandaag samen aan werken?</p></div>
-<div class="chips"><button class="chip" onclick="quick('Help me met rekenen')">➗ Rekenen</button><button class="chip" onclick="quick('Leg deze spellingregel uit')">✏️ Taal</button><button class="chip" onclick="quick('Help me iets te leren over de natuur')">🌿 W.O.</button><button class="chip" onclick="quick('Ik begrijp mijn huiswerk niet')">💡 Ik zit vast</button></div>
-<div class="chat" id="messages"><div class="msg"><div class="avatar">K</div><div class="bubble">Hoi! Ik ben Kompas. 😊 Stuur je vraag of een foto van je huiswerk. Ik geef je <b>een hint, een uitleg en een volgende stap</b> — nooit zomaar het antwoord. Wat probeer je op te lossen?</div></div></div>
-<div class="composer"><textarea id="question" placeholder="Typ hier je vraag..."></textarea><img id="preview" class="preview"><div class="actions"><label class="btn">📷 Foto / screenshot<input id="file" type="file" accept="image/*" capture="environment" hidden></label><button class="btn" onclick="clearPhoto()">✕ Foto wissen</button><button class="btn primary" onclick="send()">Verstuur ➜</button></div><div class="upload" id="uploadNote">Je foto blijft in deze demo op je toestel.</div></div></section>
-<section id="draw" class="panel"><div class="welcome"><h1>🎨 Tekenatelier</h1><p>Teken iets en vraag tips om het nog beter te maken.</p></div><div class="drawbox"><canvas id="canvas"></canvas><div class="drawtools"><button class="btn" onclick="setColor('#222')">⚫ Potlood</button><button class="btn" onclick="setColor('#e05b75')">🖍️ Roze</button><button class="btn" onclick="setColor('#3984d6')">🔵 Blauw</button><button class="btn" onclick="erase()">Gum alles</button><button class="btn primary" onclick="critique()">Geef tekentips ✨</button></div><div id="drawFeedback" class="feedback">Teken in het witte vak. Tik daarna op “Geef tekentips”.</div></div></section>
-<section id="translate" class="panel"><div class="welcome"><h1>🌍 Vertaalhulp</h1><p>Upload een foto met tekst en open die in Google Lens om te vertalen.</p></div><div class="drawbox"><label class="btn">📷 Kies een foto<input id="translateFile" type="file" accept="image/*" hidden></label><p id="translateStatus">Kies een foto van een tekst, werkblad of boek.</p><img id="translatePreview" style="max-width:100%;max-height:280px;border-radius:12px;display:none"><p><a id="lensLink" class="btn" href="https://lens.google.com/" target="_blank" rel="noopener">Open Google Lens ↗</a></p><small>Google Lens is een externe dienst. De vertaling gebeurt daar, niet in KlasKompas.</small></div></section>
-<section id="library" class="panel"><div class="welcome"><h1>📚 Leerbibliotheek</h1><p>Kleine geheugensteuntjes voor grote ontdekkingen.</p></div><div class="drawbox"><h3>➗ Breuken</h3><p>Een breuk is een deel van een geheel. Bij ¾ is het geheel in 4 gelijke stukken verdeeld en neem je er 3.</p><h3>📝 Werkwoorden</h3><p>Zoek eerst het onderwerp. Wie of wat doet iets? Controleer daarna de persoonsvorm.</p><h3>🌍 Planeten</h3><p>De planeten draaien rond de zon. Gebruik een ezelsbruggetje om hun volgorde te oefenen.</p><h3>📐 Meetkunde</h3><p>Een vierkant heeft 4 gelijke zijden en 4 rechte hoeken.</p></div></section>
-<section id="rules" class="panel"><div class="welcome"><h1>🛡️ Onze klasafspraken</h1><p>Zo houden we leren fijn, eerlijk en veilig.</p></div><div class="drawbox"><p>✅ We proberen eerst zelf.</p><p>✅ De coach geeft hints en legt uit, maar maakt je huiswerk niet in jouw plaats.</p><p>✅ Deel geen volledige naam, adres, wachtwoord of andere privégegevens.</p><p>✅ Vraag hulp aan je leerkracht als iets niet goed voelt.</p><p>ℹ️ Dit is een klikbaar prototype. De chat gebruikt voorbeeldreacties en is nog niet verbonden met een AI-dienst. Uploads worden niet naar een server gestuurd.</p></div></section>
-</main><aside class="right"><h3>🧩 Visuele hulp</h3><p>Kies een kaartje als je even vastzit.</p><div class="resource"><div class="emoji">🍕</div><div><b>Breuken zien</b>Deel een geheel in stukken.</div></div><div class="resource"><div class="emoji">📏</div><div><b>Rekenlijn</b>Spring vooruit of achteruit.</div></div><div class="resource"><div class="emoji">🧠</div><div><b>Onthoudtip</b>Maak een ezelsbruggetje.</div></div><div class="resource"><div class="emoji">🔍</div><div><b>Goed kijken</b>Wat weet je al uit de opgave?</div></div><h3 style="margin-top:25px">💬 Coach-tip</h3><p>Vertel in je eigen woorden wat je al geprobeerd hebt. Dan kan ik beter helpen.</p></aside>
-</div>
-<nav class="mobilebar"><button onclick="showPage('chat')"><span>💬</span>Coach</button><button onclick="showPage('draw')"><span>🎨</span>Tekenen</button><button onclick="showPage('translate')"><span>🌍</span>Vertalen</button><button onclick="showPage('library')"><span>📚</span>Hulp</button><button onclick="showPage('rules')"><span>🛡️</span>Afspraken</button></nav>
-<script>
-let photo=null;function showPage(p){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));document.getElementById(p).classList.add('show');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function quick(t){document.getElementById('question').value=t;send()}
-document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;photo=f;const u=URL.createObjectURL(f);const im=document.getElementById('preview');im.src=u;im.style.display='block';document.getElementById('uploadNote').textContent='Foto toegevoegd: '+f.name+' (alleen lokaal in deze demo).'};
-function clearPhoto(){photo=null;document.getElementById('file').value='';document.getElementById('preview').style.display='none';document.getElementById('uploadNote').textContent='Je foto blijft in deze demo op je toestel.'}
-function addMsg(text,me=false){const m=document.createElement('div');m.className='msg'+(me?' me':'');const a=document.createElement('div');a.className='avatar';a.textContent=me?'J':'K';const b=document.createElement('div');b.className='bubble';b.textContent=text;m.append(a,b);document.getElementById('messages').append(m);m.scrollIntoView({block:'nearest'})}
-function send(){const q=document.getElementById('question').value.trim();if(!q&&!photo)return;addMsg((q||'Ik heb een foto van mijn huiswerk toegevoegd.')+(photo?' 📷 '+photo.name:''),true);document.getElementById('question').value='';const lower=q.toLowerCase();let ans='Goed dat je het vraagt! 😊 Lees de opdracht nog eens rustig. Wat weet je al, en welk klein stapje zou je als eerste kunnen zetten? Vertel wat je probeert, dan geef ik een volgende hint.';if(lower.includes('breuk'))ans='Denk aan een pizza 🍕. In hoeveel gelijke stukken is het geheel verdeeld? En hoeveel stukken heb je nodig? Probeer eerst die twee getallen in je opgave te vinden.';else if(lower.includes('reken')||lower.includes('som'))ans='We lossen het stap voor stap op. 🔎 Welke bewerking denk je nodig te hebben: optellen, aftrekken, vermenigvuldigen of delen? Waarom denk je dat?';else if(lower.includes('spelling')||lower.includes('taal'))ans='Kijk eerst goed naar het woord en zeg het langzaam. Welke klank hoor je? Ken je een woord dat op dezelfde manier geschreven wordt?';else if(photo)ans='Ik zie dat je een foto wilt gebruiken. In deze eerste demo kan ik de afbeelding nog niet automatisch uitlezen. Typ de opdracht (of een stukje ervan) hieronder over. Dan help ik je met hints, zonder het antwoord voor te zeggen.';setTimeout(()=>addMsg(ans),450);if(photo){setTimeout(()=>addMsg('Tip: typ de vraag uit je foto over. Zo kunnen we samen aan de juiste oefening werken.'),800);clearPhoto()}}
-document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-document.getElementById('translateFile').onchange=e=>{let f=e.target.files[0];if(!f)return;document.getElementById('translatePreview').src=URL.createObjectURL(f);document.getElementById('translatePreview').style.display='block';document.getElementById('translateStatus').textContent='Foto klaar. Open Google Lens en kies deze afbeelding daar om tekst te vertalen.'};
-let canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),drawing=false,color='#222';function sizeCanvas(){let r=canvas.getBoundingClientRect(),d=window.devicePixelRatio||1;canvas.width=r.width*d;canvas.height=280*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineWidth=3;ctx.lineCap='round'}sizeCanvas();window.addEventListener('resize',sizeCanvas);
-function point(e){let r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}canvas.addEventListener('pointerdown',e=>{drawing=true;let p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.strokeStyle=color;ctx.lineTo(p.x,p.y);ctx.stroke()});canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
-function setColor(c){color=c}function erase(){ctx.clearRect(0,0,canvas.width,canvas.height);document.getElementById('drawFeedback').textContent='Je blad is weer leeg. Begin maar opnieuw!'}function critique(){document.getElementById('drawFeedback').textContent='✨ Tekentip: kijk of je vormen duidelijk herkenbaar zijn. Probeer lichte hulplijnen te gebruiken, let op de verhoudingen en voeg schaduw toe aan één kant. Dit is algemene feedback: in deze demo analyseert AI je tekening nog niet automatisch.'}
-</script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3157a4">
+  <meta name="description" content="KlasKompas helpt leerlingen van het derde tot en met het zesde leerjaar stap voor stap leren.">
+  <title>KlasKompas – Samen leren lukt!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#start" aria-label="KlasKompas startpagina"><span class="brand-mark">🧭</span><span>KlasKompas<small>Samen leren lukt!</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu openen" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#start">Start</a><a href="#coach">Huiswerkcoach</a><a href="#rekenen">Rekenen</a>
+    <a href="#tekenen">Tekenen</a><a href="#taal">Taal</a><a href="#ontdekken">Ontdekken</a><a href="#bibliotheek">Bibliotheek</a>
+  </nav>
+</header>
+
+<main>
+<section id="start" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">🌟 Jouw leermaatje</span>
+    <h1>Welkom bij <span>KlasKompas!</span></h1>
+    <p>Even vastgelopen met je huiswerk? Geen probleem. We zoeken samen de weg. Jij denkt, probeert en ontdekt — stap voor stap.</p>
+    <div class="hero-actions"><a class="btn primary" href="#coach">Start met de huiswerkcoach <span>→</span></a><a class="btn ghost" href="#bibliotheek">Bekijk de leerbibliotheek</a></div>
+    <div class="grade-picker"><label for="grade">Ik zit in het</label><select id="grade"><option value="3">3de leerjaar</option><option value="4">4de leerjaar</option><option value="5">5de leerjaar</option><option value="6">6de leerjaar</option></select></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="sun">☀️</div><div class="book-stack">📚</div><div class="compass">🧭</div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="art-note">Jij kan dit! 💪</div></div>
+</section>
+
+<section class="quick-grid" aria-label="Snel naar een atelier">
+  <a class="quick-card blue" href="#coach"><span>💬</span><b>Huiswerkcoach</b><small>Samen zoeken naar de oplossing</small></a>
+  <a class="quick-card orange" href="#rekenen"><span>➗</span><b>Rekenatelier</b><small>Oefen en ontdek</small></a>
+  <a class="quick-card pink" href="#tekenen"><span>✏️</span><b>Tekenatelier</b><small>Maak je denken zichtbaar</small></a>
+  <a class="quick-card green" href="#taal"><span>🔤</span><b>Taalatelier</b><small>Speel met woorden</small></a>
+  <a class="quick-card purple" href="#ontdekken"><span>🔎</span><b>Ontdekatelier</b><small>Ga op onderzoek</small></a>
+  <a class="quick-card yellow" href="#bibliotheek"><span>📚</span><b>Leerbibliotheek</b><small>Jouw cursussen op één plek</small></a>
+</section>
+
+<section id="coach" class="section coach-section">
+  <div class="section-heading"><span class="eyebrow">💬 Persoonlijke begeleiding</span><h2>De AI-huiswerkcoach</h2><p>Stel je vraag. We beginnen met een kleine hint, niet meteen met het antwoord.</p></div>
+  <div class="coach-layout">
+    <div class="coach-chat panel">
+      <div class="chat-top"><div class="coach-avatar">🧑‍🏫</div><div><b>Jouw leercoach</b><small id="coachLevel">Begeleiding voor het 3de leerjaar</small></div><span class="online-dot">● klaar</span></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="bubble assistant"><b>Hallo, leerling! 👋</b><br>Waarmee kan ik je helpen? Vertel wat je al geprobeerd hebt. Dan zoeken we samen verder.</div>
+      </div>
+      <div class="suggestions"><button class="chip" data-prompt="Hoe bereken ik 3/4 van 20?">3/4 van 20</button><button class="chip" data-prompt="Ik begrijp staartdelingen niet.">Staartdelingen</button><button class="chip" data-prompt="Wat is een bijvoeglijk naamwoord?">Woordsoorten</button></div>
+      <form id="chatForm" class="chat-form"><textarea id="chatInput" rows="2" maxlength="1200" placeholder="Typ hier je vraag..." aria-label="Typ je vraag"></textarea><div class="chat-tools"><button type="button" class="icon-btn" id="voiceInput" title="Spreek je vraag in" aria-label="Spreek je vraag in">🎙️</button><span id="voiceStatus" class="muted">Je vraag blijft in deze browser.</span><button class="btn primary send-btn" type="submit">Verstuur ➤</button></div></form>
+    </div>
+    <aside class="coach-aside panel"><div class="aside-icon">🌱</div><h3>Zo leren we samen</h3><ol><li>Ik geef je een eerste hint.</li><li>Jij probeert de volgende stap.</li><li>We bekijken samen je antwoord.</li></ol><div class="notice">💡 <b>Tip:</b> Je mag fouten maken. Daar leren we van!</div><p class="tiny muted">De ingebouwde coach werkt zonder account als oefenmodus. Voor echte AI-antwoorden kan later een beveiligde backend worden gekoppeld.</p></aside>
+  </div>
+</section>
+
+<section id="rekenen" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">➗ Denken in stappen</span><h2>Rekenatelier</h2><p>Kies een oefening en probeer zelf. Je krijgt meteen feedback.</p></div>
+  <div class="math-grid">
+    <div class="panel math-card"><span class="big-emoji">🧮</span><h3>Rekenvraag</h3><label for="mathTopic">Kies een soort oefening</label><select id="mathTopic"><option value="plus">Optellen</option><option value="minus">Aftrekken</option><option value="multiply">Vermenigvuldigen</option><option value="divide">Delen</option><option value="fraction">Breuk van een getal</option></select><div class="problem" id="mathProblem">8 + 7 = ?</div><form id="mathForm"><input id="mathAnswer" inputmode="decimal" placeholder="Jouw antwoord" aria-label="Jouw antwoord" required><button class="btn primary" type="submit">Controleer</button></form><p id="mathFeedback" class="feedback" aria-live="polite">Neem rustig de tijd.</p><button class="text-btn" id="newMath">Nieuwe oefening ↻</button></div>
+    <div class="panel math-card"><span class="big-emoji">🍕</span><h3>Breukenstrook</h3><p>Een breuk vertelt hoeveel gelijke delen je neemt.</p><div class="fraction-controls"><label for="fractionDenom">Verdeel in</label><select id="fractionDenom"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select><label for="fractionNum">Kleur</label><select id="fractionNum"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div><div id="fractionBar" class="fraction-bar"></div><p id="fractionLabel" class="feedback">3 van de 4 delen = 3/4</p></div>
+  </div>
+</section>
+
+<section id="tekenen" class="section">
+  <div class="section-heading"><span class="eyebrow">✏️ Probeer, teken, ontdek</span><h2>Tekenatelier</h2><p>Maak een schets, teken een berekening of oefen meetkunde.</p></div>
+  <div class="panel drawing-panel">
+    <div class="draw-toolbar"><label>Kleur <input type="color" id="penColor" value="#244a91"></label><label>Dikte <input type="range" id="penSize" min="1" max="24" value="4"></label><button class="tool-btn active" id="penTool">✏️ Pen</button><button class="tool-btn" id="eraserTool">🧽 Gom</button><button class="tool-btn" id="undoDraw">↶ Ongedaan</button><button class="tool-btn" id="clearDraw">🗑 Wissen</button><button class="tool-btn save" id="saveDraw">⬇ Bewaar tekening</button></div>
+    <div class="canvas-wrap"><canvas id="drawingCanvas" aria-label="Tekenblad"></canvas></div>
+    <div class="example-row"><span>Voorbeeld starten:</span><button class="chip" data-example="fraction">Breukenstrook</button><button class="chip" data-example="division">Staartdeling</button><button class="chip" data-example="cube">Kubus</button><button class="chip" data-example="triangle">Driehoek</button><button class="chip" data-example="numberline">Getallenlijn</button></div>
+  </div>
+</section>
+
+<section id="taal" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">🔤 Spelen met taal</span><h2>Taalatelier</h2><p>Ontdek woorden, spelling en zinnen.</p></div>
+  <div class="language-grid">
+    <div class="panel language-card"><span class="big-emoji">📝</span><h3>Woordzoeker</h3><p>Typ een woord en ontdek een eenvoudige uitleg.</p><form id="wordForm"><input id="wordInput" placeholder="Bijvoorbeeld: vrolijk" required><button class="btn primary">Leg uit</button></form><div id="wordResult" class="result-box">Je uitleg verschijnt hier.</div></div>
+    <div class="panel language-card"><span class="big-emoji">🔊</span><h3>Laat voorlezen</h3><p>Plak een tekst en laat je toestel die hardop lezen.</p><textarea id="readText" rows="4" placeholder="Typ of plak hier een tekst..."></textarea><div class="button-row"><button class="btn primary" id="readAloud">▶ Lees voor</button><button class="btn ghost" id="stopReading">■ Stop</button></div></div>
+  </div>
+</section>
+
+<section id="ontdekken" class="section">
+  <div class="section-heading"><span class="eyebrow">🔎 Nieuwsgierig zijn mag!</span><h2>Ontdekatelier</h2><p>Handige hulpmiddelen om iets op te zoeken of te vertalen.</p></div>
+  <div class="discover-grid">
+    <a class="discover-card" href="https://www.google.com/imghp" target="_blank" rel="noopener noreferrer"><span>🖼️</span><b>Google Afbeeldingen</b><small>Zoek afbeeldingen</small></a>
+    <a class="discover-card" href="https://lens.google/" target="_blank" rel="noopener noreferrer"><span>📷</span><b>Google Lens</b><small>Zoek met een afbeelding</small></a>
+    <a class="discover-card" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer"><span>🌍</span><b>Google Translate</b><small>Vertaal woorden en zinnen</small></a>
+    <a class="discover-card" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span>✨</span><b>Google Gemini</b><small>Een externe AI-hulp</small></a>
+  </div>
+  <p class="notice warning">🔒 <b>Let op:</b> Deze websites zijn extern. Vul nooit je volledige naam, adres, wachtwoord, schoolgegevens of andere persoonlijke informatie in.</p>
+</section>
+
+<section id="bibliotheek" class="section library-section tinted">
+  <div class="section-heading"><span class="eyebrow">📚 Jouw eigen cursusmap</span><h2>Leerbibliotheek</h2><p>Open een cursus-pdf of voeg een lesbestand toe. De bestanden worden lokaal in deze browser bewaard.</p></div>
+  <div class="library-layout">
+    <div class="panel upload-panel"><div class="upload-icon">📄</div><h3>Voeg een PDF-cursus toe</h3><p>Upload een cursus, samenvatting of werkblad van je leerkracht.</p><label class="upload-label" for="pdfUpload">＋ Kies een PDF-bestand</label><input id="pdfUpload" type="file" accept="application/pdf,.pdf" hidden><p class="tiny muted">PDF-bestanden tot 15 MB. Alleen PDF's worden aanvaard.</p><div id="uploadStatus" class="feedback" aria-live="polite"></div></div>
+    <div class="panel library-panel"><div class="library-head"><h3>Mijn cursussen</h3><span id="pdfCount" class="count-pill">0 bestanden</span></div><div id="pdfList" class="pdf-list"><p class="muted">Je hebt nog geen cursus toegevoegd.</p></div></div>
+  </div>
+  <div class="panel reader-panel" id="pdfReader" hidden><div class="reader-head"><h3 id="readerTitle">Cursus bekijken</h3><button class="tool-btn" id="closeReader">✕ Sluiten</button></div><div class="reader-controls"><button class="tool-btn" id="prevPage">← Vorige</button><span id="pageInfo">Pagina 1</span><button class="tool-btn" id="nextPage">Volgende →</button><button class="tool-btn" id="readPdfPage">🔊 Lees pagina</button></div><canvas id="pdfCanvas"></canvas><div class="pdf-text-wrap"><h4>Tekst uit deze pagina</h4><div id="pdfText" class="pdf-text"></div></div></div>
+  <div class="grade-library"><h3>Oefen per leerjaar</h3><div class="grade-tabs"><button class="grade-tab active" data-libgrade="3">3de</button><button class="grade-tab" data-libgrade="4">4de</button><button class="grade-tab" data-libgrade="5">5de</button><button class="grade-tab" data-libgrade="6">6de</button></div><div id="libraryTopics" class="topic-grid"></div></div>
+</section>
+</main>
+
+<footer><div class="footer-brand">🧭 <b>KlasKompas</b></div><p>Een gratis leerhulpmiddel om samen te oefenen. Fouten maken hoort bij leren!</p><p class="tiny">Privacy: deze basisversie vraagt geen account. Chatvragen worden niet opgeslagen. PDF's blijven in de browser waarin je ze uploadt.</p><a href="#start">Terug naar boven ↑</a></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
