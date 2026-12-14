@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3157a4">
+  <meta name="description" content="KlasKompas: een veilige, speelse leeromgeving voor leerlingen van het derde tot en met het zesde leerjaar.">
+  <title>KlasKompas – Samen leren lukt!</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#start"><span class="brand-mark">🧭</span><span>KlasKompas<small>Samen leren lukt!</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu openen" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+    <a href="#start">Start</a><a href="#coach">Mijn Leercoach</a><a href="#ateliers">Ateliers</a><a href="#bibliotheek">Bibliotheek</a><a href="#afspraken">Klasafspraken</a>
+  </nav>
+</header>
+
+<main>
+<section id="start" class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">🌟 Jouw digitale leerplek</span>
+    <h1>Welkom bij <span>KlasKompas!</span></h1>
+    <p>Even vastgelopen? Geen probleem. We zoeken samen de weg. Jij denkt, probeert en ontdekt — stap voor stap.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#coach">Ontmoet Mijn Leercoach <span>→</span></a>
+      <a class="btn ghost" href="#ateliers">Ontdek de ateliers</a>
+    </div>
+    <div class="grade-picker"><label for="grade">Ik zit in het</label>
+      <select id="grade"><option value="3">3de leerjaar</option><option value="4">4de leerjaar</option><option value="5">5de leerjaar</option><option value="6">6de leerjaar</option></select>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="sun">☀️</div><div class="book-stack">📚</div><div class="compass">🧭</div><div class="spark s1">✦</div><div class="spark s2">✧</div><div class="art-note">Jij kan dit! 💪</div></div>
+</section>
+
+<section class="quick-grid" aria-label="Snel naar een onderdeel">
+  <a class="quick-card blue" href="#coach"><span>💬</span><b>Mijn Leercoach</b><small>Samen zoeken naar de oplossing</small></a>
+  <a class="quick-card orange" href="#rekenen"><span>➗</span><b>Rekenatelier</b><small>Oefen en ontdek</small></a>
+  <a class="quick-card pink" href="#tekenen"><span>🎨</span><b>Tekenatelier</b><small>Maak je denken zichtbaar</small></a>
+  <a class="quick-card green" href="#taal"><span>🔤</span><b>Taalatelier</b><small>Speel met woorden</small></a>
+  <a class="quick-card purple" href="#ontdekken"><span>🔎</span><b>Ontdekatelier</b><small>Ga op onderzoek</small></a>
+  <a class="quick-card yellow" href="#bibliotheek"><span>📚</span><b>Leerbibliotheek</b><small>Jouw leerhulp op één plek</small></a>
+</section>
+
+<section id="coach" class="section coach-section">
+  <div class="section-heading"><span class="eyebrow">💬 Persoonlijke begeleiding</span><h2>Mijn Leercoach</h2><p>Stel je vraag. We beginnen met een kleine hint, niet meteen met het antwoord.</p></div>
+  <div class="coach-layout">
+    <div class="coach-chat panel">
+      <div class="chat-top"><div class="coach-avatar">🧑‍🏫</div><div><b>Kompas</b><small id="coachLevel">Leerhulp voor het 3de leerjaar</small></div><span class="online-dot">● klaar om te helpen</span></div>
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="bubble assistant"><b>Hallo, slimme leerling! 👋</b><br>Waarmee kan ik je helpen? Vertel wat je al geprobeerd hebt. Dan zoeken we samen verder.</div>
+      </div>
+      <div class="suggestions">
+        <button class="chip" data-prompt="Hoe bereken ik 3/4 van 20?">3/4 van 20</button>
+        <button class="chip" data-prompt="Ik begrijp staartdelingen niet.">Staartdelingen</button>
+        <button class="chip" data-prompt="Wat is een bijvoeglijk naamwoord?">Woordsoorten</button>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <textarea id="chatInput" rows="2" maxlength="1200" placeholder="Typ je vraag of plak een korte oefening..." aria-label="Typ je vraag"></textarea>
+        <div class="chat-tools"><button type="button" class="icon-btn" id="voiceInput" title="Spreek je vraag in">🎙️</button><span id="voiceStatus" class="muted">De demo bewaart je gesprek niet.</span><button class="btn primary send-btn" type="submit">Verstuur ➤</button></div>
+      </form>
+    </div>
+    <aside class="coach-aside panel">
+      <div class="aside-icon">🌱</div><h3>Zo leren we samen</h3>
+      <ol><li>Ik geef je een eerste hint.</li><li>Jij probeert de volgende stap.</li><li>We bekijken samen wat je ontdekte.</li></ol>
+      <div class="notice">💡 Je mag fouten maken. Daar leren we van!</div>
+      <p class="tiny muted" id="coachMode">Oefenmodus: voorbeeldreacties. De echte AI-coach werkt pas na goedkeuring en aansluiting van een beveiligde schoolbackend.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="ateliers" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">🧩 Leren door te proberen</span><h2>Kies jouw atelier</h2><p>Oefen op je eigen tempo. Je hoeft niet alles in één keer te kunnen.</p></div>
+  <div class="atelier-grid">
+    <a class="atelier-card orange" href="#rekenen"><span>➗</span><h3>Rekenatelier</h3><p>Rekenvragen, breuken en handige tussenstappen.</p><b>Ik ga rekenen →</b></a>
+    <a class="atelier-card pink" href="#tekenen"><span>🎨</span><h3>Tekenatelier</h3><p>Maak een tekening, schema of visuele uitleg.</p><b>Ik ga tekenen →</b></a>
+    <a class="atelier-card green" href="#taal"><span>🔤</span><h3>Taalatelier</h3><p>Ontdek woorden, zinnen en spelling.</p><b>Ik ga met taal spelen →</b></a>
+    <a class="atelier-card purple" href="#ontdekken"><span>🌍</span><h3>Ontdekatelier</h3><p>Bekijk de wereld en stel onderzoeksvragen.</p><b>Ik ga ontdekken →</b></a>
+  </div>
+</section>
+
+<section id="rekenen" class="section">
+  <div class="section-heading"><span class="eyebrow">➗ Denken in stappen</span><h2>Rekenatelier</h2><p>Kies een oefening en probeer zelf. Je krijgt meteen feedback.</p></div>
+  <div class="math-grid">
+    <div class="panel math-card"><span class="big-emoji">🧮</span><h3>Rekenvraag</h3><label for="mathTopic">Kies een soort oefening</label><select id="mathTopic"><option value="plus">Optellen</option><option value="minus">Aftrekken</option><option value="multiply">Vermenigvuldigen</option><option value="divide">Delen</option><option value="fraction">Breuk van een getal</option></select><div class="problem" id="mathProblem">8 + 7 = ?</div><form id="mathForm"><input id="mathAnswer" inputmode="decimal" placeholder="Jouw antwoord" aria-label="Jouw antwoord" required><button class="btn primary" type="submit">Controleer</button></form><p id="mathFeedback" class="feedback" aria-live="polite">Neem rustig de tijd.</p><button class="text-btn" id="newMath">Nieuwe oefening ↻</button></div>
+    <div class="panel math-card"><span class="big-emoji">🍕</span><h3>Breukenstrook</h3><p>Een breuk vertelt hoeveel gelijke delen je neemt.</p><div class="fraction-controls"><label for="fractionDenom">Verdeel in</label><select id="fractionDenom"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select><label for="fractionNum">Kleur</label><select id="fractionNum"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div><div id="fractionBar" class="fraction-bar"></div><p id="fractionLabel" class="feedback">3 van de 4 delen = 3/4</p></div>
+  </div>
+</section>
+
+<section id="tekenen" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">🎨 Probeer, teken, ontdek</span><h2>Tekenatelier</h2><p>Teken een schema, een figuur of gewoon iets uit je fantasie.</p></div>
+  <div class="panel drawing-panel">
+    <div class="draw-toolbar"><label>Kleur <input id="drawColor" type="color" value="#3157a4"></label><label>Lijndikte <input id="drawSize" type="range" min="2" max="22" value="5"></label><button class="tool-btn active" id="pencil">✏️ Potlood</button><button class="tool-btn" id="eraser">🧽 Gum</button><button class="tool-btn" id="clearCanvas">Wis alles</button><button class="tool-btn save" id="saveDrawing">Bewaar tekening</button></div>
+    <div class="canvas-wrap"><canvas id="drawingCanvas" aria-label="Tekenveld"></canvas></div>
+    <p class="tiny muted">Je tekening blijft op je toestel. Klik op ‘Bewaar tekening’ om ze als afbeelding op te slaan.</p>
+  </div>
+</section>
+
+<section id="taal" class="section">
+  <div class="section-heading"><span class="eyebrow">🔤 Woorden zijn gereedschap</span><h2>Taalatelier</h2><p>Ontdek de betekenis en probeer het woord daarna zelf te gebruiken.</p></div>
+  <div class="language-grid">
+    <div class="panel language-card"><span class="big-emoji">📖</span><h3>Woordenschatverkenner</h3><form id="wordForm"><input id="wordInput" placeholder="Typ een woord..." required><button class="btn primary">Zoek</button></form><div class="result-box" id="wordResult">Typ bijvoorbeeld: nauwkeurig, tegenstelling of vrolijk.</div></div>
+    <div class="panel language-card"><span class="big-emoji">🔊</span><h3>Luister en lees</h3><p>Plak een korte tekst en laat je browser die voorlezen.</p><textarea id="readText" rows="4" placeholder="Plak hier je tekst..."></textarea><div class="button-row"><button class="btn primary" id="readAloud" type="button">Lees voor 🔊</button><button class="btn ghost" id="stopReading" type="button">Stop</button></div></div>
+  </div>
+</section>
+
+<section id="ontdekken" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">🌍 Nieuwsgierig zijn mag</span><h2>Ontdekatelier</h2><p>Kies een onderwerp en begin met kijken, denken en vragen stellen.</p></div>
+  <div class="discover-grid">
+    <article class="discover-card"><span>🌱</span><b>Natuur</b><small>Wat heeft een plant nodig om te groeien?</small></article>
+    <article class="discover-card"><span>🚀</span><b>Ruimte</b><small>Waarom draait de aarde rond de zon?</small></article>
+    <article class="discover-card"><span>🏛️</span><b>Geschiedenis</b><small>Hoe leefden mensen vroeger?</small></article>
+    <article class="discover-card"><span>♻️</span><b>Onze planeet</b><small>Hoe kunnen we minder afval maken?</small></article>
+  </div>
+</section>
+
+<section id="bibliotheek" class="section">
+  <div class="section-heading"><span class="eyebrow">📚 Alles netjes bij elkaar</span><h2>Leerbibliotheek</h2><p>Open een eigen cursus of document. Je bestanden worden lokaal in deze browser geopend.</p></div>
+  <div class="library-layout">
+    <div class="panel upload-panel"><div class="upload-icon">📄</div><h3>Voeg een leerbestand toe</h3><p class="muted">Kies een PDF of afbeelding van je cursus. Het bestand wordt niet naar KlasKompas verstuurd.</p><label class="upload-label" for="fileUpload">Kies een bestand</label><input id="fileUpload" type="file" accept=".pdf,image/*" hidden><p class="tiny muted" id="fileStatus">Nog geen bestand gekozen.</p></div>
+    <div class="panel library-panel"><div class="library-head"><h3>Mijn leerbestanden</h3><span class="count-pill" id="fileCount">0 bestanden</span></div><div class="pdf-list" id="fileList"><p class="muted tiny">Je gekozen bestanden verschijnen hier zolang deze pagina openstaat.</p></div></div>
+  </div>
+</section>
+
+<section id="afspraken" class="section tinted">
+  <div class="section-heading"><span class="eyebrow">🛡️ Samen houden we het veilig</span><h2>Onze klasafspraken</h2><p>Zo blijft KlasKompas een fijne plek om te leren.</p></div>
+  <div class="rules-grid">
+    <article class="rule"><span>🧠</span><b>Probeer eerst zelf</b><p>De coach helpt je nadenken. Jij blijft de baas over je leerwerk.</p></article>
+    <article class="rule"><span>🔐</span><b>Hou privé privé</b><p>Deel geen volledige naam, adres, wachtwoord, schoolgegevens of foto's van jezelf.</p></article>
+    <article class="rule"><span>🙋</span><b>Vraag hulp</b><p>Voelt iets vreemd of onveilig? Praat met je leerkracht of een volwassene die je vertrouwt.</p></article>
+    <article class="rule"><span>🌱</span><b>Fouten helpen leren</b><p>Je hoeft niet alles meteen te weten. We oefenen stap voor stap.</p></article>
+  </div>
+</section>
+</main>
+<footer><div class="footer-brand">🧭 KlasKompas</div><p>Samen leren lukt! · Voor het 3de tot en met het 6de leerjaar</p><p class="tiny">Een schoolproject zonder advertenties. De AI-coach is in deze versie een oefenmodus.</p></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
