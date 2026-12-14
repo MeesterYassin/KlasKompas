@@ -1,3 +1,4 @@
+window.KLAS_API_URL = "https://klaskompas-leercoach.yassin-2b9.workers.dev/api/coach";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const toast=msg=>{const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)};
 let grade="3";
