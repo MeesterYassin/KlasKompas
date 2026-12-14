@@ -24,9 +24,9 @@ async function sendChat(q){
  addBubble(q,"user");$("#chatInput").value="";
  let reply;
  if(window.KLAS_API_URL){
-  try{const r=await fetch(window.KLAS_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,grade})});if(!r.ok)throw Error("API-fout");const data=await r.json();reply=data.reply||"Ik kon geen antwoord ophalen.";}
-  catch(e){reply="De leercoach is even niet bereikbaar. We kunnen wel verder oefenen: "+coachReply(q);}
- }else reply=coachReply(q);
+  try{const r=await fetch(window.KLAS_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,grade})});const data=await r.json().catch(()=>({}));if(!r.ok)throw new Error(data.error||"De leercoach is tijdelijk niet beschikbaar.");reply=data.reply||"Ik kon geen antwoord ophalen.";}
+  catch(e){reply="ℹ️ De online leercoach is nog niet aangesloten. Je gebruikt nu de oefenmodus.\n\n"+coachReply(q);}
+ }else reply="ℹ️ Je gebruikt de oefenmodus. De echte AI-leercoach is nog niet aangesloten.\n\n"+coachReply(q);
  addBubble(reply,"assistant");
 }
 $("#chatForm").addEventListener("submit",e=>{e.preventDefault();sendChat($("#chatInput").value);});

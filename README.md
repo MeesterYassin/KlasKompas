@@ -46,3 +46,25 @@ De map `backend/` bevat een startpunt voor een aparte Node.js API-proxy. GitHub 
 - Spraakherkenning wordt door de browser geleverd; controleer de privacyvoorwaarden van de gebruikte browser/dienst voordat dit voor leerlingen wordt ingeschakeld.
 
 Dit project is een prototype en geen vervanging voor goedkeuring door schooldirectie, IT-beheerder of functionaris gegevensbescherming.
+
+
+## Mijn Leercoach — technische voorbereidingsversie
+
+Deze versie is bewust AI-onafhankelijk. De browser toont de oefenmodus met vaste voorbeeldreacties. De optionele backend bevat alleen een voorbereidende API-stub: `GET /health` meldt dat AI niet verbonden is en `POST /api/coach` valideert de invoer en antwoordt met `503 COACH_NOT_CONNECTED`. Er wordt geen externe AI-provider aangeroepen.
+
+### Veiligheidskeuzes in deze versie
+- Geen API-sleutels of providerconfiguratie in de frontend of repository.
+- Geen AI-provider, bestandsupload naar de backend, chatgeschiedenis, database of analytics.
+- Vraagtekst wordt niet opgeslagen of in applicatielogs geschreven.
+- Backend accepteert alleen leerjaren 3 t/m 6 en tekst tot 1.200 tekens; JSON-body is beperkt tot 8 KB.
+- CORS is beperkt tot de exacte `ALLOWED_ORIGIN`; er is een eenvoudige snelheidslimiet.
+- De oefenmodus is expliciet als oefenmodus gelabeld; foutmeldingen doen niet alsof AI heeft geantwoord.
+
+### Backend lokaal starten (optioneel)
+1. Installeer een actuele ondersteunde Node.js LTS-versie.
+2. Open de map `backend` in een terminal en voer `npm install` uit.
+3. Kopieer `.env.example` naar `.env` en vul `ALLOWED_ORIGIN` in met de exacte website-origin.
+4. Start met `npm start`.
+5. Test `GET /health` en `POST /api/coach`. De coachroute hoort voorlopig `503 COACH_NOT_CONNECTED` terug te geven.
+
+GitHub Pages voert Node.js niet uit. De backend moet later op een afzonderlijke server worden gehost. Publiceer deze stub niet als een werkende AI-dienst. Voor inzet bij kinderen zijn vóór een echte aansluiting nog een volwassen verantwoordelijke, provider- en leeftijdsvoorwaardencontrole, DPIA/privacybeoordeling waar nodig, ouder-/schoolinformatie, veiligheidsbeleid, menselijke opvolging, misbruikbeperking en praktijktests vereist. Deze technische voorbereiding is geen juridische of veiligheidsgoedkeuring.

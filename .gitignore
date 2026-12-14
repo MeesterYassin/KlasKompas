@@ -1,0 +1,7 @@
+# Lokale secrets en geïnstalleerde packages
+.env
+.env.*
+!.env.example
+node_modules/
+backend/.env
+backend/node_modules/
